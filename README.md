@@ -1,64 +1,108 @@
 # Project Title Pending
 
-Stable Python template for software-oriented projects. It starts as a reusable library with a lightweight CLI, strong quality defaults, and a compact handoff path for both people and AI contributors.
+Stable Python template for software-oriented projects. It starts as a reusable
+library with a lightweight CLI, quality checks, and a compact handoff path for
+people and AI contributors. This is a hand-maintained template, not a project
+generator. See [NOTICE](NOTICE) for licensing notes.
 
-This is a hand-maintained in-repo bootstrap template, not a Cookiecutter (or similar) scaffolding project. See [NOTICE](NOTICE) for licensing notes.
+## Start a project from this template
 
-## Official First Run
+Install Git and Python 3.11 or newer, then clone the repository.
 
-This template is intentionally incomplete until bootstrap fills in:
+Windows PowerShell:
 
-- author name
-- initial version
-- project scope
-- license choice
-- final distribution and package names
+```powershell
+git clone https://github.com/DOKOS-TAYOS/vibe_template.git
+Set-Location vibe_template
+py -3 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+bin\bootstrap.cmd
+bin\quality.cmd
+```
 
-1. Create and activate `.venv`.
-2. Install in editable mode with dev tools: `python -m pip install -e .[dev]`
-3. Run `bin\bootstrap.cmd` on Windows or `./bin/bootstrap.sh` on Linux/macOS.
-4. Let bootstrap finish its automatic editable reinstall.
-5. Run `bin\quality.cmd` on Windows or `./bin/quality.sh` on Linux/macOS.
+Linux or macOS:
 
-Bootstrap is a one-time step for a fresh copy of the template. After it finishes, treat the repository as the real project codebase and keep using the stable wrappers when you want the safest entrypoint.
+```bash
+git clone https://github.com/DOKOS-TAYOS/vibe_template.git
+cd vibe_template
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e '.[dev]'
+./bin/bootstrap.sh
+./bin/quality.sh
+```
 
-This template repository itself is published under MIT. Bootstrap can keep that choice or replace it for the project you create from the template. For Apache-2.0 and MPL-2.0, bootstrap writes the short notice form and points at the official full texts; details and URLs are in [NOTICE](NOTICE).
+Bootstrap is for one fresh copy. It asks for the project title, distribution
+name, import package name, author, initial version, project scope, and license.
+Distribution names use lowercase letters, digits, dots, underscores, or hyphens;
+the package name must be a valid Python import name. If omitted, the package
+name is derived from the distribution name. Choose a license deliberately:
+the template can retain MIT or use its other documented options; see
+[NOTICE](NOTICE). Bootstrap renames the package and updates project metadata,
+then automatically repeats the editable install so the new package and CLI are
+available. It does not publish a repository.
 
-## Why the Wrappers Stay Useful
+If the automatic editable reinstall fails, rerun it from the project root:
 
-Before bootstrap, the placeholder package is still called `project_name`. After bootstrap, the package name changes. The wrappers in `bin/` stay stable across that rename and prefer the local `.venv` interpreter when it exists.
+```powershell
+.venv\Scripts\python.exe -m pip install -e ".[dev]"
+```
 
-If you want the raw module entrypoint, use `python -m project_name.cli ...` before bootstrap and the new package name after bootstrap.
+```bash
+.venv/bin/python -m pip install -e '.[dev]'
+```
 
-## Project Scope
+Do not run bootstrap a second time after it has completed. For later dependency
+or metadata changes, repeat the editable `pip install` above.
+
+## CLI and quality checks
+
+The stable wrappers use the local `.venv` when present and continue to work
+after the package rename:
+
+```powershell
+bin\quality.cmd
+bin\quality.cmd --check-only
+python scripts\run_template_command.py security
+```
+
+```bash
+./bin/quality.sh
+./bin/quality.sh --check-only
+python scripts/run_template_command.py security
+```
+
+The quality command runs Ruff checks and formatting, pytest, and Pyright. Its
+normal mode applies Ruff fixes; `--check-only` requests the non-fixing quality
+path. The CLI also offers `test`, `clean`, `licenses`, and `security`. Before
+bootstrap, for example, run `python -m project_name.cli test` to run pytest or
+`python -m project_name.cli clean --dry-run` to preview cache cleanup. The
+`security` command runs `pip-audit`; `licenses` refreshes
+`THIRD_PARTY_LICENSES`. After bootstrap, replace `project_name` in these module
+commands with the renamed import package from `pyproject.toml`. The installed
+console command uses the configured distribution name.
+
+## README for the derived project
+
+Bootstrap replaces the title, scope, and other template identity placeholders,
+but the derived project still needs a useful README written for its users.
+After bootstrap, replace template-facing copy with the real project's purpose,
+requirements, installation and quick start, common CLI examples, configuration,
+expected outputs, and known limitations. Keep commands consistent with the new
+package and verify them from a clean clone before publishing.
+
+## Template scope and defaults
 
 `PROJECT_SCOPE_PENDING`
 
-## What This Template Includes
-
-- `src` layout with a small public API and a CLI entrypoint
-- TDD-oriented tests for API, bootstrap, cleanup, CLI, and examples
-- stable wrappers for bootstrap, quality, and clean
-- documentation for humans plus a short AI fast path
-- CI for Windows and Ubuntu with Python 3.11 to 3.13, plus a fresh-copy bootstrap smoke run
-- Dependabot, dependency review, and Python dependency auditing defaults under `.github`
-
-## Security Defaults
-
-The template ships GitHub security configuration as tracked files, so new projects created from it keep the same baseline:
-
-- `.github/dependabot.yml` keeps Python tooling and GitHub Actions updated.
-- `.github/workflows/security.yml` runs dependency review on pull requests and `pip-audit`.
-- CodeQL is intentionally left to GitHub's default setup, because advanced CodeQL workflows conflict with repositories where default setup is already enabled.
-- CI uses read-only `GITHUB_TOKEN` permissions and disables persisted checkout credentials.
-- `SECURITY.md` explains which GitHub repository settings still need to be enabled for each derived project.
-
-## More Docs
-
-- [Documentation index](docs/README.md)
-- [Quick start](docs/quick-start.md)
-- [Developer guide](docs/guide.md)
-- [Architecture](docs/architecture.md)
-- [API overview](docs/api.md)
-- [AI user guide](docs/docs_for_ai/guide_for_ai_users.md)
-- [AI project instructions](docs/docs_for_ai/project_ai_instructions.md)
+The template includes a `src` layout, tests for the API, bootstrap, CLI and
+examples, stable `bootstrap`, `quality`, and `clean` wrappers, human and AI
+documentation, and CI on Windows and Ubuntu with Python 3.11–3.13. Its GitHub
+configuration includes Dependabot and dependency auditing. CodeQL is intended
+to use GitHub's default setup; do not add an advanced workflow while default
+setup is enabled. See [the documentation index](docs/README.md) for the
+[quick start](docs/quick-start.md), [developer guide](docs/guide.md),
+[architecture](docs/architecture.md), and [API overview](docs/api.md).
